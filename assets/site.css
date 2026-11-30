@@ -228,3 +228,9 @@ footer .fnote{ font-size:12px; color:var(--sub); opacity:0.8; }
 .card-logo img{ height:44px; width:auto; max-width:130px; object-fit:contain; display:block; }
 .card-logo.bare img{ height:56px; border-radius:14px; }
 @media (max-width:420px){ .card-logo.wide img{ max-width:100px; } }
+
+/* αναγνωσιμότητα στο desktop: 17px, πλήρης στοίχιση με συλλαβισμό */
+@media (min-width:641px){
+  section p.body-text{ font-size:17px; }
+  section:not(.closing) p.body-text{ text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
+}
