@@ -217,6 +217,30 @@
   .btn-ghost:hover{ background:rgba(46,126,147,0.08); }
   @media(max-width:420px){ .hero-ctas .btn{ width:100%; } }
   #ecosystem{ scroll-margin-top:78px; }
+
+  /* φόρμα επικοινωνίας */
+  #epikoinonia{ scroll-margin-top:78px; }
+  .inline-link{ color:var(--teal-text); border-bottom:1px solid currentColor; }
+  .contact-form{ margin-top:28px; display:flex; flex-direction:column; gap:16px; max-width:720px; }
+  .cf-row{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media(max-width:640px){ .cf-row{ grid-template-columns:1fr; } }
+  .cf-field{ display:flex; flex-direction:column; gap:6px; font-size:13px; font-weight:700; color:var(--ink); }
+  .cf-field input, .cf-field select, .cf-field textarea{ font:inherit; font-weight:400; font-size:16px; color:var(--ink); background:var(--paper-raised); border:1px solid var(--line); border-radius:12px; padding:12px 14px; width:100%; transition:border-color 0.2s, box-shadow 0.2s; }
+  .cf-field textarea{ resize:vertical; min-height:140px; line-height:1.6; }
+  .cf-field input:focus, .cf-field select:focus, .cf-field textarea:focus{ outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(46,126,147,0.15); }
+  .cf-field.invalid input, .cf-field.invalid select, .cf-field.invalid textarea{ border-color:#B4472F; }
+  .cf-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .cf-consent{ display:flex; gap:10px; align-items:flex-start; font-size:13.5px; color:var(--sub); line-height:1.5; cursor:pointer; }
+  .cf-consent input{ margin-top:3px; width:18px; height:18px; accent-color:var(--teal-dark); flex-shrink:0; }
+  .cf-consent.invalid span{ color:#B4472F; }
+  .cf-actions{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  .cf-actions .btn{ border:none; cursor:pointer; font-family:inherit; }
+  .cf-actions .btn:disabled{ opacity:0.6; cursor:wait; transform:none; }
+  .cf-status{ font-size:14px; color:var(--sub); margin:0; }
+  .cf-status.ok{ color:var(--teal-text); font-weight:700; }
+  .cf-status.err{ color:#B4472F; }
+  .btn-light{ background:#fff; color:var(--teal-dark); border:1.5px solid #fff; }
+  .btn-light:hover{ background:transparent; color:#fff; }
 </style>
 </head>
 <body>
@@ -228,7 +252,7 @@
     <div class="nav-links">
       <a class="nav-link" href="/arthra.html">Άρθρα</a>
       <a class="nav-link" href="/nea.html">Νέα</a>
-      <a class="nav-link" href="mailto:info@letsbemindful.gr">Επικοινωνία</a>
+      <a class="nav-link" href="/#epikoinonia">Επικοινωνία</a>
     </div>
   </div>
 </nav>
@@ -240,7 +264,7 @@
     <p class="lede">Φροντίζουμε μαζί την Ψυχική, Νοητική και Κοινωνική σας Υγεία μέσα από τη δύναμη της Ενσυνειδητότητας.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#ecosystem">Ανακαλύψτε τα projects</a>
-      <a class="btn btn-ghost" href="mailto:info@letsbemindful.gr">Επικοινωνήστε μαζί μας</a>
+      <a class="btn btn-ghost" href="#epikoinonia">Επικοινωνήστε μαζί μας</a>
     </div>
   </div>
 </header>
@@ -375,11 +399,45 @@
   </div>
 </section>
 
+<section id="epikoinonia">
+  <div class="wrap reveal">
+    <p class="eyebrow">Επικοινωνία</p>
+    <h2>Γράψτε μας</h2>
+    <p class="body-text">Συμπληρώστε τη φόρμα και θα σας απαντήσουμε το συντομότερο. Μπορείτε επίσης να μας στείλετε email στο <a class="inline-link" href="mailto:info@letsbemindful.gr">info@letsbemindful.gr</a>.</p>
+    <form class="contact-form" id="contact-form" novalidate>
+      <div class="cf-row">
+        <label class="cf-field"><span>Όνομα</span><input name="name" type="text" autocomplete="name" maxlength="100" required></label>
+        <label class="cf-field"><span>Email</span><input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label class="cf-field"><span>Θέμα</span>
+        <select name="topic" required>
+          <option value="" disabled selected>Επιλέξτε θέμα</option>
+          <option>Γενική ερώτηση</option>
+          <option>Ψυχοθεραπεία / συμβουλευτική</option>
+          <option>Εκπαίδευση (ΕεΝΘΕΣΥ / mindgarden)</option>
+          <option>mymind</option>
+          <option>zenous / οργανισμοί</option>
+          <option>Retreats &amp; Workshops</option>
+          <option>Συνεργασία / Τύπος</option>
+        </select>
+      </label>
+      <label class="cf-field"><span>Μήνυμα</span><textarea name="message" rows="6" maxlength="5000" required></textarea></label>
+      <label class="cf-hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+      <label class="cf-consent"><input name="consent" type="checkbox" required><span>Συμφωνώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να λάβω απάντηση στο μήνυμά μου.</span></label>
+      <div class="cf-actions">
+        <button class="btn btn-primary" type="submit">Αποστολή μηνύματος</button>
+        <p class="cf-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="closing">
   <div class="wrap reveal">
     <p class="eyebrow">Μαζί</p>
     <h2>Ας κάνουμε μαζί το επόμενο βήμα</h2>
     <p class="body-text">Γίνετε μέρος ενός οικοσυστήματος που βάζει στο επίκεντρο την ψυχική και κοινωνική ισορροπία. Είτε είστε ιδιώτης, είτε ειδικός υγείας, είτε οργανισμός — υπάρχει ένας χώρος για εσάς εδώ.</p>
+    <a class="btn btn-light" href="#epikoinonia">Γράψτε μας</a>
   </div>
 </section>
 
@@ -407,6 +465,46 @@
     entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.15 });
   revealEls.forEach(el => io.observe(el));
+</script>
+
+<script>
+  (function(){
+    const f = document.getElementById('contact-form');
+    if (!f) return;
+    const started = Date.now();
+    const status = f.querySelector('.cf-status');
+    const btn = f.querySelector('button[type=submit]');
+    const setStatus = (msg, cls) => { status.textContent = msg; status.className = 'cf-status' + (cls ? ' ' + cls : ''); };
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      f.querySelectorAll('.invalid').forEach(el => el.classList.remove('invalid'));
+      const d = {
+        name: f.name.value.trim(), email: f.email.value.trim(), topic: f.topic.value,
+        message: f.message.value.trim(), consent: f.consent.checked, website: f.website.value,
+        elapsed: Date.now() - started,
+      };
+      const bad = [];
+      if (!d.name) bad.push('name');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)) bad.push('email');
+      if (!d.topic) bad.push('topic');
+      if (d.message.length < 10) bad.push('message');
+      if (!d.consent) bad.push('consent');
+      if (bad.length) {
+        bad.forEach(n => { const el = f[n].closest('.cf-field, .cf-consent'); el && el.classList.add('invalid'); });
+        setStatus('Παρακαλούμε συμπληρώστε τα σημειωμένα πεδία.', 'err');
+        return;
+      }
+      btn.disabled = true; setStatus('Αποστολή…');
+      try {
+        const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { f.reset(); setStatus('Ευχαριστούμε! Το μήνυμά σας στάλθηκε.', 'ok'); }
+        else setStatus('Κάτι πήγε στραβά. Δοκιμάστε ξανά ή γράψτε μας στο info@letsbemindful.gr.', 'err');
+      } catch (_) {
+        setStatus('Κάτι πήγε στραβά. Δοκιμάστε ξανά ή γράψτε μας στο info@letsbemindful.gr.', 'err');
+      } finally { btn.disabled = false; }
+    });
+  })();
 </script>
 
 </body>
