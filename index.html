@@ -198,6 +198,14 @@
   .card-pk{ background:#C9A227; color:#20211E; }
   .card-pk p{ color:rgba(32,33,30,0.78); }
   .card-pk .card-cta{ color:#20211E; border-color:#20211E; }
+
+  /* mobile fixes (30/11/2026) */
+  .nav-link, footer .flinks a{ position:relative; }
+  .nav-link::after, footer .flinks a::after{ content:''; position:absolute; inset:-12px -6px; }
+  @media(max-width:640px){
+    .hero h1{ white-space:normal; font-size:32px; }
+    .page-main{ min-height:0; align-items:flex-start; }
+  }
 </style>
 </head>
 <body>
