@@ -234,3 +234,7 @@ footer .fnote{ font-size:12px; color:var(--sub); opacity:0.8; }
   section p.body-text{ font-size:17px; }
   section:not(.closing) p.body-text{ text-align:justify; hyphens:auto; -webkit-hyphens:auto; }
 }
+
+/* footer email */
+footer .fmail{ position:relative; font-size:13px; font-weight:700; color:var(--teal-text); border-bottom:1px solid currentColor; padding-bottom:1px; }
+footer .fmail::after{ content:""; position:absolute; inset:-12px -6px; }
