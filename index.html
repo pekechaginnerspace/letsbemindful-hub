@@ -206,6 +206,17 @@
     .hero h1{ white-space:normal; font-size:32px; }
     .page-main{ min-height:0; align-items:flex-start; }
   }
+
+  /* κουμπιά δράσης */
+  .hero-ctas{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 24px; border-radius:999px; font-size:14px; font-weight:700; letter-spacing:0.01em; transition:background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--teal-dark); color:#fff; border:1.5px solid var(--teal-dark); }
+  .btn-primary:hover{ background:var(--teal-text); border-color:var(--teal-text); }
+  .btn-ghost{ background:transparent; color:var(--teal-text); border:1.5px solid var(--teal-text); }
+  .btn-ghost:hover{ background:rgba(46,126,147,0.08); }
+  @media(max-width:420px){ .hero-ctas .btn{ width:100%; } }
+  #ecosystem{ scroll-margin-top:78px; }
 </style>
 </head>
 <body>
@@ -227,6 +238,10 @@
   <div class="wrap reveal">
     <h1>Στο εδώ. Στο τώρα. <em>Στο μετά.</em></h1>
     <p class="lede">Φροντίζουμε μαζί την Ψυχική, Νοητική και Κοινωνική σας Υγεία μέσα από τη δύναμη της Ενσυνειδητότητας.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#ecosystem">Ανακαλύψτε τα projects</a>
+      <a class="btn btn-ghost" href="mailto:mymindletsbemindful@gmail.com">Επικοινωνήστε μαζί μας</a>
+    </div>
   </div>
 </header>
 
