@@ -238,3 +238,9 @@ footer .fnote{ font-size:12px; color:var(--sub); opacity:0.8; }
 /* footer email */
 footer .fmail{ position:relative; font-size:13px; font-weight:700; color:var(--teal-text); border-bottom:1px solid currentColor; padding-bottom:1px; }
 footer .fmail::after{ content:""; position:absolute; inset:-12px -6px; }
+
+/* newsletter στην επικοινωνία */
+.newsletter-box{ margin-top:36px; max-width:720px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; padding:22px 24px; border:1px solid var(--line); border-left:4px solid var(--gold-bright); border-radius:16px; background:var(--paper-raised); }
+.newsletter-box h3{ font-size:17px; font-weight:700; margin-bottom:4px; }
+.newsletter-box p{ font-size:14px; color:var(--sub); margin:0; max-width:46ch; }
+@media(max-width:480px){ .newsletter-box .btn{ width:100%; } }
